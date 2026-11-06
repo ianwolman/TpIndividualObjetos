@@ -1,5 +1,6 @@
 import asistente.*
 
+
 object productora{
 
     var bandas = []
@@ -19,4 +20,8 @@ object productora{
     method entradasVendidasDeBanda(banda) = self.entradasVendidasTotales().filter({entrada => entrada.banda() == banda}).size()
     
     method bandaConMasEntradas() = bandas.max({banda => self.entradasVendidasDeBanda(banda)})
+
+    method asistentesVip() = asistentes.filter({asistente => asistente.tieneAbonoVip()})
+    
+    method aumentar1Porciento() = self.asistentesVip().forEach({asistente => asistente.aumentarAbono()})
 }

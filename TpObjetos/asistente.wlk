@@ -6,6 +6,8 @@ class Asistente{
     const property historialDeEntradas = []
     var dineroDisponible
 
+    method tieneAbonoVip() = abono.esVip()
+
     method tieneSaldoPositivo() = dineroDisponible > 0
 
     method comprarEntrada(entrada){
@@ -26,16 +28,31 @@ class Asistente{
     method bandasPorLasQueComproUnaEntrada() = historialDeEntradas.map({entrada => entrada.banda()}).asSet()
 
     method gastoHistorico() = historialDeEntradas.map({entrada => entrada.precioFinal()}).sum()
+
+    method aumentarAbono(){
+        abono.aumentar()
+    } 
 }
 
 object fan{
     method aplicarDescuento(entrada) = entrada.precioFinal()
+
+    method esVip() = false
+
+    method aumentar(){}
 }
 
 class Vip{
     // El descuento es un porcentaje
     var descuento
+    var descuentoExtra = 0
 
-    method aplicarDescuento(entrada) = entrada.precioFinal() * (1 - descuento + 0.01) // Se le suma un 1%
+    method aplicarDescuento(entrada) = entrada.precioFinal() * (1 - descuento - descuentoExtra) // Se le suma un 1%
+
+    method esVip() = true
+
+    method aumentar(){
+        descuentoExtra += 0.01
+    }
 }
 
